@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 手机端全屏沉浸式适配 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>520 · 专属浪漫告白</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            /* 高端黑金渐变背景 */
+            background: linear-gradient(160deg, #0a0a1a 0%, #1a1028 50%, #2b183b 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            color: #fff;
+            position: relative;
+        }
+
+        /* 全局滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
+
+        /* 花瓣飘落元素 */
+        .petal {
+            position: fixed;
+            top: -10%;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        /* 烟花爱心元素 */
+        .fire-heart {
+            position: absolute;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* 主卡片容器 高端磨砂质感 */
+        .love-card {
+            width: 92%;
+            max-width: 480px;
+            margin: 12vh auto 8vh;
+            padding: 45px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 105, 135, 0.1);
+            text-align: center;
+            animation: cardFade 2s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes cardFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 主标题 发光渐变 */
+        .main-title {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #ffd7e0, #ff87a2, #ffd7e0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 135, 162, 0.3);
+        }
+
+        /* 打字机副标题 */
+        .type-text {
+            font-size: 17px;
+            color: #ffc8d6;
+            min-height: 26px;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+        }
+
+        /* 情侣头像框 高级发光边框 */
+        .avatar-box {
+            width: 190px;
+            height: 190px;
+            margin: 0 auto 35px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(255, 180, 200, 0.3);
+            box-shadow: 0 0 25px rgba(255, 135, 162, 0.25), inset 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .avatar-box img:hover {
+            transform: scale(1.05);
+        }
+
+        /* 恋爱计时模块 */
+        .time-box {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .time-tip {
+            font-size: 14px;
+            color: #cccccc;
+            margin-bottom: 12px;
+        }
+
+        .time-num {
+            font-size: 22px;
+            color: #ffb8c8;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* 告白文案 */
+        .love-desc {
+            font-size: 16px;
+            line-height: 2;
+            color: #e8e8e8;
+            margin-bottom: 45px;
+            white-space: pre-line;
+        }
+
+        /* 核心告白按钮 */
+        .love-btn {
+            display: inline-block;
+            padding: 16px 45px;
+            background: linear-gradient(135deg, #ff6b8b, #ff4d75);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(255, 77, 117, 0.35);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .love-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 5px 15px rgba(255, 77, 117, 0.25);
+        }
+
+        /* 音乐控制按钮 */
+        .music-btn {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #ffb8c8;
+            font-size: 20px;
+            text-align: center;
+            line-height: 45px;
+            z-index: 999;
+        }
+
+        /* 底部落款 */
+        .footer-text {
+            margin-top: 40px;
+            font-size: 13px;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        /* 适配小屏手机 */
+        @media (max-width: 375px) {
+            .main-title {
+                font-size: 34px;
+            }
+            .love-card {
+                padding: 35px 20px;
+            }
+            .avatar-box {
+                width: 160px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景音乐 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://music.163.com/song/media/outer/url?id=1463169231.mp3" type="audio/mpeg">
+    </audio>
+    <div class="music-btn" id="musicBtn" onclick="toggleMusic()">♪</div>
+
+    <!-- 主告白卡片 -->
+    <div class="love-card">
+        <h1 class="main-title">520 · 予你温柔</h1>
+        <div class="type-text" id="typeBox"></div>
+
+        <div class="avatar-box">
+            <img src="https://picsum.photos/seed/love520666/400/400" alt="专属浪漫">
+        </div>
+
+        <!-- 恋爱计时模块（可修改起始日期） -->
+        <div class="time-box">
+            <div class="time-tip">我们在一起的时光</div>
+            <div class="time-num" id="loveTime">0天0时0分0秒</div>
+        </div>
+
+        <div class="love-desc">
+人间朝暮，叶落归秋
+万般星河，皆不如你
+
+遇见是天意，拥有是幸运
+岁岁年年，万喜万般宜
+
+520，不止今日
+爱你，朝朝暮暮
+        </div>
+
+        <button class="love-btn" onclick="loveFire()">💖 接收专属爱意</button>
+        <div class="footer-text">2026 · 专属定制 · 只为偏爱的你</div>
+    </div>
+
+    <script>
+        // ========== 1、打字机效果 ==========
+        const typeStr = "山河辽阔，人间烟火，我皆想与你共度";
+        let typeIndex = 0;
+        const typeBox = document.getElementById("typeBox");
+        function typeWrite() {
+            if(typeIndex < typeStr.length) {
+                typeBox.innerHTML += typeStr[typeIndex];
+                typeIndex++;
+                setTimeout(typeWrite, 100);
+            }
+        }
+
+        // ========== 2、背景音乐控制 ==========
+        let musicStatus = false;
+        const bgMusic = document.getElementById("bgMusic");
+        const musicBtn = document.getElementById("musicBtn");
+        function toggleMusic() {
+            if(!musicStatus) {
+                bgMusic.play();
+                musicBtn.innerHTML = "♫";
+                musicStatus = true;
+            } else {
+                bgMusic.pause();
+                musicBtn.innerHTML = "♪";
+                musicStatus = false;
+            }
+        }
+
+        // 首次点击页面自动播放音乐（兼容浏览器限制）
+        document.body.addEventListener("click", ()=>{
+            if(!musicStatus) toggleMusic();
+        }, {once:true})
+
+        // ========== 3、恋爱实时计时（可修改起始时间！） ==========
+        // 【重要】修改这里的日期为你们的在一起纪念日 格式：年,月,日,时,分,秒
+        const startLoveTime = new Date(2024, 5, 20, 0, 0, 0).getTime();
+        function countLoveTime() {
+            const now = new Date().getTime();
+            const diff = now - startLoveTime;
+            if(diff < 0) return;
+
+            const day = Math.floor(diff / (24 * 60 * 60 * 1000));
+            const hour = Math.floor((diff % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+            const minute = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
+            const second = Math.floor((diff % (60 * 1000)) / 1000);
+
+            document.getElementById("loveTime").innerText = `${day}天 ${hour}时 ${minute}分 ${second}秒`;
+        }
+        setInterval(countLoveTime, 1000);
+
+        // ========== 4、全屏花瓣飘落特效 ==========
+        const petalArr = ["🌸","💮","✨","💗","💕"];
+        function createPetal() {
+            const petal = document.createElement("div");
+            petal.className = "petal";
+            petal.innerText = petalArr[Math.floor(Math.random()*petalArr.length)];
+            petal.style.left = Math.random() * 100 + "vw";
+            petal.style.fontSize = Math.random() * 12 + 10 + "px";
+            petal.style.animation = `petalFall ${Math.random()*8+6}s linear infinite`;
+            document.body.appendChild(petal);
+            setTimeout(()=>petal.remove(), 14000);
+        }
+        setInterval(createPetal, 400);
+        // 花瓣下落动画
+        const stylePetal = document.createElement("style");
+        stylePetal.innerHTML = `
+            @keyframes petalFall {
+                0% {transform: translateY(0) rotate(0deg); opacity: 0;}
+                10% {opacity: 1;}
+                90% {opacity: 0.9;}
+                100% {transform: translateY(100vh) rotate(360deg); opacity: 0;}
+            }
+        `;
+        document.head.appendChild(stylePetal);
+
+        // ========== 5、点击绽放爱心烟花 ==========
+        function loveFire() {
+            for(let i=0; i<20; i++) {
+                setTimeout(createFireHeart, i*80);
+            }
+            setTimeout(()=>{
+                alert("💖 520快乐！\n世间所有温柔，皆赠予你！");
+            }, 800);
+        }
+        function createFireHeart() {
+            const heart = document.createElement("div");
+            heart.className = "fire-heart";
+            heart.innerText = "💖";
+            heart.style.left = 50 + Math.random()*40 + "%";
+            heart.style.top = 40 + Math.random()*20 + "%";
+            heart.style.fontSize = Math.random()*20 + 15 + "px";
+            heart.style.animation = "fireUp 1.2s ease-out forwards";
+            document.body.appendChild(heart);
+            setTimeout(()=>heart.remove(), 1200);
+        }
+        // 烟花扩散动画
+        const styleFire = document.createElement("style");
+        styleFire.innerHTML = `
+            @keyframes fireUp {
+                0% {transform: scale(0); opacity: 1;}
+                100% {transform: scale(2.5) translateY(-80px); opacity: 0;}
+            }
+        `;
+        document.head.appendChild(styleFire);
+
+        // 页面加载初始化
+        window.onload = function() {
+            setTimeout(typeWrite, 500);
+            countLoveTime();
+            // 初始化生成花瓣
+            for(let i=0; i<15; i++) createPetal();
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
